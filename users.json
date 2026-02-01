@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Siddhu B",
+    "email": "basivigarlasiddhu@gmail.com",
+    "password": "***",
+    "role": "Customer"
+  },
+  {
+    "name": "Siddhu",
+    "email": "asdf",
+    "password": "**",
+    "role": "Customer"
+  },
+  {
+    "name": "Teju",
+    "email": "dyydjfgbxh@gmail.com",
+    "password": "******",
+    "role": "Customer"
+  },
+  {
+    "name": "Teju",
+    "email": "siddhubasivigalla1@gmail.com",
+    "password": "*****",
+    "role": "Customer"
+  },
+  {
+    "name": "Siddhu",
+    "email": "jj",
+    "password": "***",
+    "role": "Seller"
+  },
+  {
+    "name": ".fz",
+    "email": "xie",
+    "password": "****",
+    "role": "Seller"
+  },
+  {
+    "name": ".fz",
+    "email": "xiejk",
+    "password": "********",
+    "role": "Customer"
+  }
+]

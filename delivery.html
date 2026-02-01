@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Off2Online | Delivery Partner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f5f5f7;
+  min-height: 100vh;
+}
+
+/* Topbar */
+.topbar {
+  background: white;
+  padding: 18px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #6a0dad;
+}
+
+.profile {
+  position: relative;
+  cursor: pointer;
+}
+
+.profile span {
+  font-size: 22px;
+  background: #ede3f7;
+  padding: 10px 14px;
+  border-radius: 50%;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 50px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+  overflow: hidden;
+}
+
+.dropdown button {
+  width: 150px;
+  padding: 12px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.dropdown button:hover {
+  background: #f2f2f2;
+}
+
+/* Main */
+.main {
+  padding: 30px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.stat-card h3 {
+  color: #6a0dad;
+  margin-bottom: 8px;
+}
+
+/* Orders */
+.orders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.order-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.order-card h4 {
+  color: #6a0dad;
+  margin-bottom: 6px;
+}
+
+.order-card p {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.actions button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.accept {
+  background: #6a0dad;
+  color: white;
+}
+
+.delivered {
+  background: #ddd;
+}
+
+footer {
+  background: white;
+  padding: 15px;
+  text-align: center;
+  font-size: 13px;
+  color: #777;
+  box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+  margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="logo">Off2Online</div>
+
+  <div class="profile" onclick="toggleMenu()">
+    <span>👤</span>
+    <div class="dropdown" id="menu">
+      <button>My Earnings</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-card">
+      <h3>Today's Deliveries</h3>
+      <p>5 Orders</p>
+    </div>
+    <div class="stat-card">
+      <h3>Total Earnings</h3>
+      <p>₹1,250</p>
+    </div>
+    <div class="stat-card">
+      <h3>Pending Orders</h3>
+      <p>4</p>
+    </div>
+  </div>
+
+  <h2>Available Deliveries</h2>
+
+  <!-- Orders -->
+  <div class="orders">
+    <div class="order-card">
+      <h4>Sweet Oven</h4>
+      <p>📦 Pickup: Bakery Shop</p>
+      <p>🏠 Drop: Customer Address</p>
+      <p>💰 Delivery Fee: ₹40</p>
+
+      <div class="actions">
+        <button class="accept" onclick="acceptOrder(this)">Accept</button>
+        <button class="delivered" disabled>Delivered</button>
+      </div>
+    </div>
+
+    <div class="order-card">
+      <h4>Fresh Mart</h4>
+      <p>📦 Pickup: Grocery Store</p>
+      <p>🏠 Drop: Customer Address</p>
+      <p>💰 Delivery Fee: ₹30</p>
+
+      <div class="actions">
+        <button class="accept" onclick="acceptOrder(this)">Accept</button>
+        <button class="delivered" disabled>Delivered</button>
+      </div>
+    </div>
+    <div class="order-card">
+      <h4>Green basket</h4>
+      <p>📦 Pickup: Grocery Store</p>
+      <p>🏠 Drop: Customer Address</p>
+      <p>💰 Delivery Fee: ₹30</p>
+
+      <div class="actions">
+        <button class="accept" onclick="acceptOrder(this)">Accept</button>
+        <button class="delivered" disabled>Delivered</button>
+      </div>
+    </div>
+    <div class="order-card">
+      <h4>health plus</h4>
+      <p>📦 Pickup: Grocery Store</p>
+      <p>🏠 Drop: Customer Address</p>
+      <p>💰 Delivery Fee: ₹30</p>
+
+      <div class="actions">
+        <button class="accept" onclick="acceptOrder(this)">Accept</button>
+        <button class="delivered" disabled>Delivered</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Off2Online | Delivery Partner Dashboard
+</footer>
+
+<script>
+function toggleMenu() {
+  const menu = document.getElementById("menu");
+  menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+function logout() {
+  window.location.href = "login.html";
+}
+
+function acceptOrder(btn) {
+  btn.innerText = "Accepted";
+  btn.disabled = true;
+  btn.style.background = "#aaa";
+
+  const deliveredBtn = btn.nextElementSibling;
+  deliveredBtn.disabled = false;
+  deliveredBtn.style.background = "#6a0dad";
+  deliveredBtn.style.color = "white";
+
+  deliveredBtn.onclick = () => {
+    deliveredBtn.innerText = "Delivered ✅";
+    deliveredBtn.disabled = true;
+  };
+}
+
+window.onclick = function(e) {
+  if (!e.target.closest('.profile')) {
+    document.getElementById("menu").style.display = "none";
+  }
+};
+</script>
+
+</body>
+</html>

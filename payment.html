@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment | Off2Online</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f5f5f7;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.payment-card {
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.payment-card h2 {
+  text-align: center;
+  color: #6a0dad;
+  margin-bottom: 20px;
+}
+
+.order-summary {
+  background: #f3ecfa;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.order-summary p {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.order-summary strong {
+  color: #6a0dad;
+}
+
+.payment-methods {
+  margin-bottom: 20px;
+}
+
+.payment-methods label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+input[type="text"], input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.pay-btn {
+  width: 100%;
+  padding: 12px;
+  background: #6a0dad;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.pay-btn:hover {
+  background: #5a009c;
+}
+
+.back-btn {
+  text-align: center;
+  margin-top: 15px;
+  color: #6a0dad;
+  cursor: pointer;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="payment-card">
+
+  <h2>Payment</h2>
+
+  <div class="order-summary">
+    <p><strong>Product:</strong> <span id="productName">---</span></p>
+    <p><strong>Amount:</strong> <span id="productPrice">---</span></p>
+  </div>
+
+  <div class="payment-methods">
+    <label><input type="radio" name="pay" checked> UPI</label>
+    <label><input type="radio" name="pay"> Debit / Credit Card</label>
+    <label><input type="radio" name="pay"> Cash on Delivery</label>
+  </div>
+
+  <input type="text" placeholder="UPI ID / Card Number">
+  <input type="password" placeholder="PIN / CVV">
+
+  <button class="pay-btn" onclick="confirmPayment()">Pay Now</button>
+
+  <div class="back-btn" onclick="goBack()">← Back to Shop</div>
+
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  document.getElementById("productName").innerText = params.get("product") || "Item";
+  document.getElementById("productPrice").innerText = params.get("price") || "₹0";
+
+  function confirmPayment() {
+    alert("Payment Successful! 🎉");
+    window.location.href = "customer-dashboard.html";
+  }
+
+  function goBack() {
+    window.history.back();
+  }
+</script>
+
+</body>
+</html>

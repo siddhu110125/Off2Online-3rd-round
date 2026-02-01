@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Off2Online</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #f2f2f2, #ffffff);
+      color: #333;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 50px;
+    }
+
+    .logo {
+      font-size: 38px;
+      font-weight: 700;
+      color: #6a0dad;
+      margin-top: 20px;
+    }
+
+    .brand-text {
+      color: #6a0dad;
+      font-weight: 500;
+    }
+
+    /* HERO */
+    .hero {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 0 70px;
+      position: relative;
+    }
+
+    .hero-text {
+      width: 45%;
+      z-index: 2;
+    }
+
+    .hero-text h1 {
+      font-size: 44px;
+      color: #6a0dad;
+    }
+
+    .hero-text p {
+      margin-top: 10px;
+      font-size: 16px;
+      color: #555;
+    }
+
+    .cta {
+      margin-top: 18px;
+      padding: 10px 26px;
+      background: #6a0dad;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 15px;
+      margin-bottom: 70px;
+    }
+
+    /* FLOATING ICONS (slightly top) */
+    .floating-icons img {
+      position: absolute;
+      width: 50px;
+      opacity: 0.85;
+    }
+
+    .icon1 { top: 8%; right: 12%; animation: float1 6s infinite; }
+    .icon2 { top: 20%; right: 5%; animation: float2 7s infinite; }
+    .icon3 { top: 35%; right: 18%; animation: float3 5s infinite; }
+    .icon4 { top: 15%; right: 32%; animation: float4 8s infinite; }
+
+    @keyframes float1 { 50%{transform:translateY(-15px)} }
+    @keyframes float2 { 50%{transform:translateX(-12px)} }
+    @keyframes float3 { 50%{transform:translateY(18px)} }
+    @keyframes float4 { 50%{transform:scale(1.08)} }
+
+    /* FEATURES (inside same slide) */
+    .features-container {
+      position: absolute;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      text-align: center;
+    }
+
+    .features-container h2 {
+      font-size: 28px;
+      color: #6a0dad;
+      margin-bottom: 20px;
+    }
+
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .feature-box {
+      background: white;
+      width: 210px;
+      padding: 18px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .feature-box h3 {
+      color: #6a0dad;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .feature-box p {
+      font-size: 13px;
+      color: #666;
+    }
+
+    /* FOOTER */
+    footer {
+      height: 50px;
+      background: #6a0dad;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Off2Online</div>
+  <div class="brand-text">Developed by ELITESQUAD</div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>From Offline to Online</h1>
+    <p>
+      A digital platform for local shops and homemakers to sell online,
+      manage billing, stock, and reach nearby customers easily.
+    </p>
+    <a href="signup.html"><button class="cta">Sign In / Sign Up</button></a>
+  </div>
+
+  <div class="floating-icons">
+    <img src="https://cdn-icons-png.flaticon.com/512/1077/1077976.png" class="icon1">
+    <img src="https://cdn-icons-png.flaticon.com/512/992/992700.png" class="icon2">
+    <img src="https://cdn-icons-png.flaticon.com/512/891/891462.png" class="icon3">
+    <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" class="icon4">
+  </div>
+
+  <div class="features-container">
+    <h2>Powerful Features</h2>
+    <div class="features">
+      <div class="feature-box">
+        <h3>Online Store</h3>
+        <p>Create your own digital shop and receive local orders.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Digital Billing</h3>
+        <p>Generate invoices and manage payments digitally.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Stock & Credit</h3>
+        <p>Track inventory and customer credit easily.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Fast Delivery</h3>
+        <p>Quick hyperlocal delivery with low delivery charges.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Off2Online | Developed by ELITESQUAD
+</footer>
+
+</body>
+</html>

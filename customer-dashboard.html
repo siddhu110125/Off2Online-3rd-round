@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Off2Online | Customer Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#f5f5f7;min-height:100vh;display:flex;flex-direction:column;}
+
+.topbar{
+  background:white;padding:18px 30px;display:flex;
+  justify-content:space-between;align-items:center;
+  box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+.logo{font-size:22px;font-weight:700;color:#6a0dad;}
+.top-actions{display:flex;align-items:center;gap:15px;}
+.top-actions input{
+  padding:10px 18px;width:240px;border-radius:30px;border:1px solid #ccc;
+}
+.cart{font-size:22px;background:#ede3f7;padding:10px 14px;border-radius:50%;cursor:pointer;}
+
+.location-banner{
+  background:#ede3f7;padding:12px 30px;display:flex;
+  justify-content:space-between;align-items:center;
+}
+.location-banner button{
+  padding:6px 16px;border:none;border-radius:20px;
+  background:#6a0dad;color:white;cursor:pointer;
+}
+
+.main{flex:1;padding:30px;}
+h2{margin-bottom:20px;color:#333;}
+.back{margin-bottom:20px;display:inline-block;color:#6a0dad;cursor:pointer;font-weight:500;}
+
+.categories{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:25px;
+}
+.category-card{
+  background:white;padding:28px 20px;border-radius:18px;
+  text-align:center;cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+.category-card:hover{transform:translateY(-5px);}
+.category-card h3{margin-top:10px;color:#6a0dad;}
+
+.shops,.products{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:28px 20px;
+}
+.shop-card,.product-card{
+  background:white;padding:20px;border-radius:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  cursor:pointer;
+}
+.shop-card h4{color:#6a0dad;margin-bottom:5px;}
+
+.product-card img{
+  width:100%;height:150px;object-fit:cover;border-radius:12px;
+}
+.price{color:#6a0dad;font-weight:600;margin:8px 0;}
+.actions{display:flex;gap:10px;}
+.actions button{
+  flex:1;padding:8px;border:none;border-radius:20px;cursor:pointer;
+}
+.cart-btn{background:#ddd;}
+.buy-btn{background:#6a0dad;color:white;}
+
+footer{
+  background:white;padding:15px;text-align:center;
+  font-size:13px;color:#777;
+  box-shadow:0 -5px 15px rgba(0,0,0,0.05);
+}
+.profile-container {
+  position: relative;
+}
+
+.profile-icon {
+  font-size: 22px;
+  cursor: pointer;
+  background: #ede3f7;
+  padding: 10px 14px;
+  border-radius: 50%;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  background: white;
+  width: 160px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  display: none;
+  overflow: hidden;
+  z-index: 100;
+}
+
+.profile-dropdown div {
+  padding: 12px 15px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.profile-dropdown div:hover {
+  background: #f2e9fb;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="logo">Off2Online</div>
+  <div class="top-actions">
+  <input placeholder="Search shops or products">
+
+  <span class="cart">🛒</span>
+
+  <div class="profile-container">
+    <span class="profile-icon" onclick="toggleProfile()">👤</span>
+
+    <div class="profile-dropdown" id="profileDropdown">
+      <div onclick="alert('Orders page coming soon')">📦 My Orders</div>
+      <div onclick="alert('Profile page coming soon')">👤 My Profile</div>
+      <div onclick="logout()">🚪 Logout</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- LOCATION -->
+<div class="location-banner">
+  <span id="locationText">📍 Location not set</span>
+  <button onclick="getLocation()">Allow Location</button>
+</div>
+
+<div class="main">
+
+<!-- CATEGORIES -->
+<div id="categoryView">
+  <h2>Browse Categories</h2>
+  <div class="categories">
+    <div class="category-card" onclick="showShops('grocery')">🛒<h3>Grocery</h3></div>
+    <div class="category-card" onclick="showShops('vegetables')">🥦<h3>Vegetables</h3></div>
+    <div class="category-card" onclick="showShops('bakery')">🍰<h3>Home Bakery</h3></div>
+    <div class="category-card" onclick="showShops('tailoring')">🧵<h3>Tailoring</h3></div>
+    <div class="category-card" onclick="showShops('stationery')">📚<h3>Stationery</h3></div>
+    <div class="category-card" onclick="showShops('pharmacy')">💊<h3>Pharmacy</h3></div>
+    <div class="category-card" onclick="showShops('homemade')">🏠<h3>Homemade Items</h3></div>
+    <div class="category-card" onclick="showShops('meat')">🍗<h3>Meat & Fish</h3></div>
+  </div>
+</div>
+
+<!-- SHOPS -->
+<div id="shopView" style="display:none;">
+  <span class="back" onclick="backToCategories()">← Back to Categories</span>
+  <h2 id="shopTitle"></h2>
+  <div class="shops" id="shopList"></div>
+</div>
+
+<!-- PRODUCTS -->
+<div id="productView" style="display:none;">
+  <span class="back" onclick="backToShops()">← Back to Shops</span>
+  <h2 id="productTitle"></h2>
+
+  <div class="products">
+    <div class="product-card">
+      <img src="choco-cake.jpg">
+      <h4>Chocolate Cake</h4>
+      <div class="price">₹350</div>
+      <div class="actions">
+        <button class="cart-btn">Add to Cart</button>
+        <button class="buy-btn"
+onclick="window.location.href='payment.html?product=Chocolate Cake&price=₹350'">
+Buy Now
+</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="bread.jpg">
+      <h4>Fresh Bread</h4>
+      <div class="price">₹40</div>
+      <div class="actions">
+        <button class="cart-btn">Add to Cart</button>
+        <button class="buy-btn"
+onclick="window.location.href='payment.html?product=Chocolate Cake&price=₹350'">
+Buy Now
+</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="cool-cake.jpg">
+      <h4>Cool Cake</h4>
+      <div class="price">₹120</div>
+      <div class="actions">
+        <button class="cart-btn">Add to Cart</button>
+        <button class="buy-btn"
+onclick="window.location.href='payment.html?product=Chocolate Cake&price=₹350'">
+Buy Now
+</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="veg-puff.webp">
+      <h4>veg puff</h4>
+      <div class="price">₹30</div>
+      <div class="actions">
+        <button class="cart-btn">Add to Cart</button>
+        <button class="buy-btn"
+onclick="window.location.href='payment.html?product=Chocolate Cake&price=₹350'">
+Buy Now
+</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<footer>© 2026 Off2Online | Empowering Local Sellers & Homemakers</footer>
+
+<script>
+const shopData={
+  grocery:["Fresh Mart"],
+  vegetables:["Green Basket"],
+  bakery:["Sweet Oven"],
+  tailoring:["Stitch World"],
+  stationery:["NoteBook Hub"],
+  pharmacy:["Health Plus"],
+  homemade:["Home Delight"],
+  meat:["Fresh Cuts"]
+};
+
+function getLocation() {
+  const button = document.querySelector(".location-banner button");
+
+  navigator.geolocation.getCurrentPosition(
+    () => {
+      document.getElementById("locationText").innerText = "📍 Location detected";
+
+      // Disable button immediately
+      button.disabled = true;
+      button.innerText = "Location Enabled";
+      button.style.opacity = "0.6";
+      button.style.cursor = "not-allowed";
+
+      // Hide button after 2 seconds
+      setTimeout(() => {
+        button.style.display = "none";
+      }, 2000);
+    },
+    () => {
+      alert("Location permission denied");
+    }
+  );
+}
+
+function showShops(category){
+  categoryView.style.display="none";
+  shopView.style.display="block";
+  productView.style.display="none";
+  shopTitle.innerText="Nearby "+category+" Shops";
+  shopList.innerHTML="";
+  shopData[category].forEach(shop=>{
+    shopList.innerHTML+=`
+      <div class="shop-card" onclick="openShop('${shop}')">
+        <h4>${shop}</h4>
+      </div>`;
+  });
+}
+
+function openShop(shop){
+  shopView.style.display="none";
+  productView.style.display="block";
+  productTitle.innerText=shop;
+}
+
+function backToCategories(){
+  shopView.style.display="none";
+  productView.style.display="none";
+  categoryView.style.display="block";
+}
+
+function backToShops(){
+  productView.style.display="none";
+  shopView.style.display="block";
+}
+function toggleProfile() {
+  const dropdown = document.getElementById("profileDropdown");
+  dropdown.style.display =
+    dropdown.style.display === "block" ? "none" : "block";
+}
+
+function logout() {
+  alert("Logged out successfully");
+  // later: window.location.href = "login.html";
+}
+
+/* Close dropdown when clicking outside */
+document.addEventListener("click", function (e) {
+  const profile = document.querySelector(".profile-container");
+  if (!profile.contains(e.target)) {
+    document.getElementById("profileDropdown").style.display = "none";
+  }
+});
+function logout() {
+  // Redirect to login page
+  window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

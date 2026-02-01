@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Off2Online | Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #f2f2f2, #ffffff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-card {
+      background: white;
+      width: 420px;
+      padding: 35px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .login-card h1 {
+      color: #6a0dad;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .roles {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .role-box {
+      flex: 1;
+      padding: 15px;
+      border-radius: 12px;
+      border: 2px solid #ddd;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .role-box.active {
+      border-color: #6a0dad;
+      background: #f4ecfb;
+    }
+
+    .role-box h3 {
+      color: #6a0dad;
+      font-size: 16px;
+    }
+
+    form {
+      display: none;
+      text-align: left;
+    }
+
+    form input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .login-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      border: none;
+      border-radius: 30px;
+      background: #6a0dad;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .extra {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #666;
+      text-align: center;
+    }
+
+    .extra a {
+      color: #6a0dad;
+      text-decoration: none;
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="login-card">
+  <h1>Off2Online</h1>
+  <p class="subtitle">Login to your account</p>
+
+  <!-- Role Selection -->
+  <div class="roles">
+    <div class="role-box" onclick="selectRole('Seller', this)">
+      <h3>Seller</h3>
+      <p style="font-size:12px;color:#666;">Local shops & homemakers</p>
+    </div>
+    <div class="role-box" onclick="selectRole('Customer', this)">
+      <h3>Customer</h3>
+      <p style="font-size:12px;color:#666;">Buy from nearby sellers</p>
+    </div>
+  </div>
+
+  <!-- Login Form -->
+  <form id="loginForm" onsubmit="login(event)">
+    <input type="hidden" id="role">
+
+    <input type="text" id="email" placeholder="Email or Phone" required>
+    <input type="password" id="password" placeholder="Password" required>
+
+    <button type="submit" class="login-btn">Login</button>
+
+    <div class="extra">
+      Don't have an account?
+      <a href="signup.html">Sign Up</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  function selectRole(role, element) {
+    document.getElementById("role").value = role;
+
+    document.querySelectorAll(".role-box").forEach(box => {
+      box.classList.remove("active");
+    });
+
+    element.classList.add("active");
+    document.getElementById("loginForm").style.display = "block";
+  }
+
+  function login(event) {
+    event.preventDefault();
+
+    const selectedRole = document.getElementById("role").value;
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!selectedRole) {
+      alert("Please select Seller or Customer");
+      return;
+    }
+
+    fetch("http://localhost:5000/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (!data.success) {
+        alert("Invalid email or password");
+        return;
+      }
+
+      // Optional: block if user selected wrong role
+      if (data.role !== selectedRole) {
+        alert("Wrong role selected! Your account role is: " + data.role);
+        return;
+      }
+
+      // Redirect
+      if (data.role === "Seller") {
+        window.location.href = "seller-dashboard.html";
+      } else if (data.role === "Customer") {
+        window.location.href = "customer-dashboard.html";
+      } else {
+        window.location.href = "delivery.html";
+      }
+    })
+    .catch(() => alert("Backend not running"));
+  }
+</script>
+
+</body>
+</html>
